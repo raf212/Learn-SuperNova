@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Trace graph relations, execution gates, and relocatable storage.">
+  <title>Fabric and DAG storage | Learn SuperNova</title>
+  <link rel="icon" type="image/png" href="../../../assets/img/icon.png">
+  <link rel="stylesheet" href="../../../assets/css/site.css">
+  <script defer src="../../../assets/js/search-data.js"></script>
+  <script defer src="../../../assets/js/site.js"></script>
+</head>
+<body data-root="../../../">
+<a class="skip" href="#main-content">Skip to content</a>
+<header class="topbar">
+  <div class="top-inner">
+    <button id="menu-toggle" class="icon-button menu-toggle" type="button" aria-label="Open navigation" aria-haspopup="dialog" aria-controls="mobile-menu" hidden><span aria-hidden="true">☰</span></button>
+    <a href="../../../index.html" class="brand"><img src="../../../assets/img/icon.png" width="32" height="32" alt=""><span>Learn SuperNova</span></a>
+    <div class="top-actions">
+      <button type="button" id="search-open" class="search-button" aria-haspopup="dialog" aria-controls="search-dialog" hidden>Search <kbd>Ctrl K</kbd></button>
+      <button type="button" id="theme-toggle" class="icon-button" aria-label="Change color theme" hidden><span aria-hidden="true">◐</span></button>
+      <a class="github" href="https://github.com/raf212/SuperNova/tree/develop">GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="shell">
+  <aside class="sidebar" id="sidebar"><nav id="lesson-nav" aria-label="Learning navigation"><div class="nav-group"><p>Getting started</p><a href="../../../index.html">Install</a>
+<a href="../../../guide/start.html">First lesson</a>
+<a href="../../../integrations/pytorch/index.html">Use with PyTorch</a></div>
+<div class="nav-group"><p>C++ core</p><a href="../../../core/index.html">System architecture</a>
+<a href="../../../core/src/AdaptivePackedCellContainer/index.html">Adaptive Packed Cells</a>
+<a href="../../../core/src/NeuromorphicTimeSpace/index.html" aria-current="page">Fabric and DAG storage</a>
+<a href="../../../core/src/Models/ModelIR/index.html">ModelIR and tensor bindings</a>
+<a href="../../../core/src/Models/ModelIR/Runtime/DenseMutation/index.html">Dense structural mutation</a>
+<a href="../../../core/src/SuperNovaComputeManager/index.html">Numerical execution</a>
+<a href="../../../core/src/Models/Dense/index.html">Dense training concepts</a>
+<a href="../../../core/src/Models/GHGF/index.html">GHGF model and learning</a></div>
+<div class="nav-group"><p>Source and research</p><a href="../../../core/tests/index.html">Testing behavior</a>
+<a href="../../../guide/source.html">Source atlas</a>
+<a href="../../../research/index.html">Idea and roadmap</a></div></nav></aside>
+  <main class="content" id="main-content" tabindex="-1">
+    <div class="article-grid"><article class="article"><header class="page-head"><h1>Fabric and DAG storage</h1><p>Trace graph relations, execution gates, and relocatable storage.</p></header>
+<h2 id="what-the-fabric-owns">What the Fabric owns</h2>
+
+<p>The Fabric is the coordinated backing store for APCs, model directories, relationship tables and lifecycle metadata. Relocatable slab storage uses persistent offsets rather than relying on process-specific raw pointers. Construction, mapping and runtime access are different concerns.</p>
+
+<h2 id="a-directed-acyclic-graph">A directed acyclic graph</h2>
+
+<figure class="diagram"><div class="diagram-scroll" tabindex="0" role="region" aria-label="Scrollable diagram"><svg viewBox="0 0 480 228" role="img" aria-label="Bidirectional DAG relations" xmlns="http://www.w3.org/2000/svg">
+<title>Bidirectional DAG relations</title>
+<defs>
+<marker id="arrow-bidirectionaldagrelations" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+<path d="M0 0 L7 3.5 L0 7Z" fill="currentColor"/>
+</marker>
+</defs>
+<path class="edge-accent" d="M115 62 V76 H210 V91" marker-end="url(#arrow-bidirectionaldagrelations)"/>
+<path class="edge" d="M365 62 V76 H270 V91" marker-end="url(#arrow-bidirectionaldagrelations)"/>
+<path class="edge" d="M240 144 V173" marker-end="url(#arrow-bidirectionaldagrelations)"/>
+<rect class="node-accent" x="25" y="12" width="180" height="50" rx="8"/>
+<text class="label" x="115.0" y="33.0" text-anchor="middle">Parent A</text>
+<text class="sub" x="115.0" y="50.0" text-anchor="middle">value</text>
+<rect class="node" x="275" y="12" width="180" height="50" rx="8"/>
+<text class="label" x="365.0" y="33.0" text-anchor="middle">Parent B</text>
+<text class="sub" x="365.0" y="50.0" text-anchor="middle">volatility</text>
+<rect class="node-accent" x="150" y="94" width="180" height="50" rx="8"/>
+<text class="label" x="240.0" y="115.0" text-anchor="middle">Child C</text>
+<text class="sub" x="240.0" y="132.0" text-anchor="middle">local state</text>
+<rect class="node" x="150" y="176" width="180" height="40" rx="8"/>
+<text class="label" x="240.0" y="201.0" text-anchor="middle">Child D</text>
+</svg></div><figcaption>Parent-to-child arrows express directed dependency. Reverse lookup is an index over the relationships, not a cyclic computation.</figcaption></figure>
+
+<p>The Fabric supports directed parent/child relationships and uses ordered constraints in its supported DAG operations. CSR-like sparse storage represents existing connections rather than allocating a full adjacency matrix. Reverse child lookup helps follow the graph in either direction; it does not imply cycles in the generative dependency order.</p>
+
+<h2 id="concurrency-and-maintenance">Concurrency and maintenance</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
+<table>
+<thead>
+<tr><th scope="col">Mechanism</th><th scope="col">Why it exists</th></tr>
+</thead>
+
+<tbody>
+<tr><td>Read lease</td><td>Keep admitted numerical access valid while readers run.</td></tr>
+
+<tr><td>Exclusive epoch</td><td>Prevent conflicting operations during controlled maintenance.</td></tr>
+
+<tr><td>Sequence lock</td><td>Detect a concurrent change while obtaining a consistent relationship snapshot.</td></tr>
+
+<tr><td>Generation</td><td>Reject handles to retired/reused APCs.</td></tr>
+
+<tr><td>Model lease</td><td>Reserve numerical regions for a live Dense mutation session.</td></tr>
+</tbody>
+</table>
+</div>
+<aside class="callout warning"><strong>A metadata snapshot is not a numerical snapshot</strong>
+<p>Holding a revision alive does not freeze the weight bytes it refers to. Execution admission and the numerical access protocol remain necessary.</p>
+</aside>
+
+<h2 id="construction-and-persistence">Construction and persistence</h2>
+<div class="flow"><div class="step">Configure schemas</div><span class="arrow" aria-hidden="true">→</span><div class="step">Allocate Fabric/slab</div><span class="arrow" aria-hidden="true">→</span><div class="step">Construct APC and edge tables</div><span class="arrow" aria-hidden="true">→</span><div class="step">Build ModelIR directory</div><span class="arrow" aria-hidden="true">→</span><div class="step">Validate and access</div></div>
+<p>Checkpoint and relocatable slab code handle storage persistence. A live mutation session has additional image and ownership rules; do not assume a generic slab export includes all live Dense state.</p>
+
+<h2 id="contributor-exercise">Contributor exercise</h2>
+
+<p>Read the existing FabricExecution tests and reproduce the read-lease/exclusive-epoch behavior in a small test. Confirm the failure case as well as the successful admission.</p><section class="source-box"><h2 id="read-source">Read the source</h2><ul class="source-list">
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/src/NeuromorphicTimeSpace/FabricTableConstructors/NeuromorphicBiDAG.cpp"><strong>Graph relations</strong><code>core/src/NeuromorphicTimeSpace/FabricTableConstructors/NeuromorphicBiDAG.cpp</code></a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/src/NeuromorphicTimeSpace/FabricTableConstructors/APCHandleAndRetirement.cpp"><strong>Handle lifetime and retirement</strong><code>core/src/NeuromorphicTimeSpace/FabricTableConstructors/APCHandleAndRetirement.cpp</code></a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/src/NeuromorphicTimeSpace/StorageManager/RelocatableSlabStorage.cpp"><strong>Slab storage</strong><code>core/src/NeuromorphicTimeSpace/StorageManager/RelocatableSlabStorage.cpp</code></a></li>
+</ul></section><nav class="lesson-end" aria-label="Adjacent lessons"><a href="../../../core/src/AdaptivePackedCellContainer/index.html"><span>Previous lesson</span><strong>Adaptive Packed Cells</strong></a><a href="../../../core/src/Models/ModelIR/index.html"><span>Next lesson</span><strong>ModelIR and tensor bindings</strong></a></nav></article><nav class="toc" aria-label="On this page"><strong>On this page</strong><a href="#what-the-fabric-owns">What the Fabric owns</a><a href="#a-directed-acyclic-graph">A directed acyclic graph</a><a href="#concurrency-and-maintenance">Concurrency and maintenance</a><a href="#construction-and-persistence">Construction and persistence</a><a href="#contributor-exercise">Contributor exercise</a><a href="#read-source">Read the source</a></nav></div>
+    <footer class="footer"><a href="https://github.com/raf212/SuperNova/tree/develop">Reviewed develop revision <code>98195c12</code></a><a href="https://github.com/raf212/SuperNova/tree/develop">Live develop</a></footer>
+  </main>
+</div>
+<dialog id="mobile-menu" class="mobile-menu" aria-labelledby="menu-title">
+  <div class="dialog-head"><strong id="menu-title">Lessons</strong><button class="icon-button" id="menu-close" type="button" aria-label="Close navigation">×</button></div>
+</dialog>
+<dialog id="search-dialog" class="search-dialog" aria-label="Search lessons">
+  <div class="dialog-head"><input type="search" id="search-input" aria-label="Search lessons" placeholder="APC, GHGF, mutation…"><button type="button" class="icon-button" id="search-close" aria-label="Close search">×</button></div>
+  <p id="search-status" role="status"></p>
+  <ul id="search-results" class="search-results"></ul>
+</dialog>
+</body>
+</html>

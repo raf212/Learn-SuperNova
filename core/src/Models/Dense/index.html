@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Work through a Linear layer’s gradients and trace the native trainer scaffold.">
+  <title>Dense training concepts | Learn SuperNova</title>
+  <link rel="icon" type="image/png" href="../../../../assets/img/icon.png">
+  <link rel="stylesheet" href="../../../../assets/css/site.css">
+  <script defer src="../../../../assets/js/search-data.js"></script>
+  <script defer src="../../../../assets/js/site.js"></script>
+</head>
+<body data-root="../../../../">
+<a class="skip" href="#main-content">Skip to content</a>
+<header class="topbar">
+  <div class="top-inner">
+    <button id="menu-toggle" class="icon-button menu-toggle" type="button" aria-label="Open navigation" aria-haspopup="dialog" aria-controls="mobile-menu" hidden><span aria-hidden="true">☰</span></button>
+    <a href="../../../../index.html" class="brand"><img src="../../../../assets/img/icon.png" width="32" height="32" alt=""><span>Learn SuperNova</span></a>
+    <div class="top-actions">
+      <button type="button" id="search-open" class="search-button" aria-haspopup="dialog" aria-controls="search-dialog" hidden>Search <kbd>Ctrl K</kbd></button>
+      <button type="button" id="theme-toggle" class="icon-button" aria-label="Change color theme" hidden><span aria-hidden="true">◐</span></button>
+      <a class="github" href="https://github.com/raf212/SuperNova/tree/develop">GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="shell">
+  <aside class="sidebar" id="sidebar"><nav id="lesson-nav" aria-label="Learning navigation"><div class="nav-group"><p>Getting started</p><a href="../../../../index.html">Install</a>
+<a href="../../../../guide/start.html">First lesson</a>
+<a href="../../../../integrations/pytorch/index.html">Use with PyTorch</a></div>
+<div class="nav-group"><p>C++ core</p><a href="../../../../core/index.html">System architecture</a>
+<a href="../../../../core/src/AdaptivePackedCellContainer/index.html">Adaptive Packed Cells</a>
+<a href="../../../../core/src/NeuromorphicTimeSpace/index.html">Fabric and DAG storage</a>
+<a href="../../../../core/src/Models/ModelIR/index.html">ModelIR and tensor bindings</a>
+<a href="../../../../core/src/Models/ModelIR/Runtime/DenseMutation/index.html">Dense structural mutation</a>
+<a href="../../../../core/src/SuperNovaComputeManager/index.html">Numerical execution</a>
+<a href="../../../../core/src/Models/Dense/index.html" aria-current="page">Dense training concepts</a>
+<a href="../../../../core/src/Models/GHGF/index.html">GHGF model and learning</a></div>
+<div class="nav-group"><p>Source and research</p><a href="../../../../core/tests/index.html">Testing behavior</a>
+<a href="../../../../guide/source.html">Source atlas</a>
+<a href="../../../../research/index.html">Idea and roadmap</a></div></nav></aside>
+  <main class="content" id="main-content" tabindex="-1">
+    <div class="article-grid"><article class="article"><header class="page-head"><h1>Dense training concepts</h1><p>Work through a Linear layer’s gradients and trace the native trainer scaffold.</p></header>
+<h2 id="follow-the-gradient">Follow the gradient</h2>
+<p>A Linear layer computes <code>Y = XWᵀ + b</code>, where <code>X</code> has one input row per example and <code>W</code> has one row per output. Given the loss gradient <code>G</code> with respect to <code>Y</code>, use:</p>
+<ul>
+  <li><code>dW = GᵀX</code> for the weight gradient.</li>
+  <li><code>dX = GW</code> for the input gradient.</li>
+  <li><code>db = sum(G, dim=0)</code> for the bias gradient.</li>
+</ul>
+<p>In the <a href="../../../../integrations/pytorch/index.html#commit-a-training-step">SGD exercise</a>, the prediction is 24 and the target is 23, so the single-output squared error gives <code>G = 2</code>. This produces <code>dW = [8, 10]</code> and <code>db = 2</code>. With learning rate 0.01, the weights become <code>[1.92, 2.90]</code>, the bias becomes <code>0.98</code>, and the next prediction is 23.16.</p>
+<p>For a Linear/ReLU stack, ReLU’s backward pass masks gradients using the forward activation. Compute <code>dX</code> with the weights used by the forward pass before applying the optimizer update.</p>
+<h2 id="track-an-update">Track an update through the runtime</h2>
+<p>SuperNova has <a href="../../../../core/src/SuperNovaComputeManager/index.html#arithmetic-gemm-and-update-kernels">arithmetic and parameter update primitives</a>, and optional native trainer wiring with scaffold headers. The branch still needs an implementation that owns the forward intermediates, walks the backward pass, and commits the update as one training step. The runnable tutorial uses the PyTorch reference adapter.</p>
+<h2 id="connect-an-edit">Connect a structural edit to learning</h2>
+<p>For a planned trainer, track the logical identity of each parameter across the edit. If a retained parameter moves in logical coordinates, its optimizer state needs the matching identity. If a new one becomes active, define how its state starts. Use the <a href="../../../../core/src/Models/ModelIR/Runtime/DenseMutation/index.html">mutation lesson</a> to distinguish the structural revision from the training step that changes values.</p><section class="source-box"><h2 id="read-source">Read the source</h2><ul class="source-list">
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/src/Models/Dense/DenseTraining.cmake"><strong>Native trainer target status</strong><code>core/src/Models/Dense/DenseTraining.cmake</code></a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/headers/Models/Dense/DenseTraining.hpp"><strong>Dense scaffold</strong><code>core/headers/Models/Dense/DenseTraining.hpp</code></a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/headers/Models/Dense/RecurrentTraining.hpp"><strong>Recurrent scaffold</strong><code>core/headers/Models/Dense/RecurrentTraining.hpp</code></a></li>
+</ul></section><nav class="lesson-end" aria-label="Adjacent lessons"><a href="../../../../integrations/pytorch/index.html"><span>Previous lesson</span><strong>Use with PyTorch</strong></a><a href="../../../../core/src/Models/GHGF/index.html"><span>Next lesson</span><strong>GHGF model and learning</strong></a></nav></article><nav class="toc" aria-label="On this page"><strong>On this page</strong><a href="#follow-the-gradient">Follow the gradient</a><a href="#track-an-update">Track an update through the runtime</a><a href="#connect-an-edit">Connect a structural edit to learning</a><a href="#read-source">Read the source</a></nav></div>
+    <footer class="footer"><a href="https://github.com/raf212/SuperNova/tree/develop">Reviewed develop revision <code>98195c12</code></a><a href="https://github.com/raf212/SuperNova/tree/develop">Live develop</a></footer>
+  </main>
+</div>
+<dialog id="mobile-menu" class="mobile-menu" aria-labelledby="menu-title">
+  <div class="dialog-head"><strong id="menu-title">Lessons</strong><button class="icon-button" id="menu-close" type="button" aria-label="Close navigation">×</button></div>
+</dialog>
+<dialog id="search-dialog" class="search-dialog" aria-label="Search lessons">
+  <div class="dialog-head"><input type="search" id="search-input" aria-label="Search lessons" placeholder="APC, GHGF, mutation…"><button type="button" class="icon-button" id="search-close" aria-label="Close search">×</button></div>
+  <p id="search-status" role="status"></p>
+  <ul id="search-results" class="search-results"></ul>
+</dialog>
+</body>
+</html>

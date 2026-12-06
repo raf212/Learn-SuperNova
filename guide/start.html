@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Follow two weighted inputs from storage to prediction.">
+  <title>First lesson | Learn SuperNova</title>
+  <link rel="icon" type="image/png" href="../assets/img/icon.png">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script defer src="../assets/js/search-data.js"></script>
+  <script defer src="../assets/js/site.js"></script>
+</head>
+<body data-root="../">
+<a class="skip" href="#main-content">Skip to content</a>
+<header class="topbar">
+  <div class="top-inner">
+    <button id="menu-toggle" class="icon-button menu-toggle" type="button" aria-label="Open navigation" aria-haspopup="dialog" aria-controls="mobile-menu" hidden><span aria-hidden="true">☰</span></button>
+    <a href="../index.html" class="brand"><img src="../assets/img/icon.png" width="32" height="32" alt=""><span>Learn SuperNova</span></a>
+    <div class="top-actions">
+      <button type="button" id="search-open" class="search-button" aria-haspopup="dialog" aria-controls="search-dialog" hidden>Search <kbd>Ctrl K</kbd></button>
+      <button type="button" id="theme-toggle" class="icon-button" aria-label="Change color theme" hidden><span aria-hidden="true">◐</span></button>
+      <a class="github" href="https://github.com/raf212/SuperNova/tree/develop">GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="shell">
+  <aside class="sidebar" id="sidebar"><nav id="lesson-nav" aria-label="Learning navigation"><div class="nav-group"><p>Getting started</p><a href="../index.html">Install</a>
+<a href="../guide/start.html" aria-current="page">First lesson</a>
+<a href="../integrations/pytorch/index.html">Use with PyTorch</a></div>
+<div class="nav-group"><p>C++ core</p><a href="../core/index.html">System architecture</a>
+<a href="../core/src/AdaptivePackedCellContainer/index.html">Adaptive Packed Cells</a>
+<a href="../core/src/NeuromorphicTimeSpace/index.html">Fabric and DAG storage</a>
+<a href="../core/src/Models/ModelIR/index.html">ModelIR and tensor bindings</a>
+<a href="../core/src/Models/ModelIR/Runtime/DenseMutation/index.html">Dense structural mutation</a>
+<a href="../core/src/SuperNovaComputeManager/index.html">Numerical execution</a>
+<a href="../core/src/Models/Dense/index.html">Dense training concepts</a>
+<a href="../core/src/Models/GHGF/index.html">GHGF model and learning</a></div>
+<div class="nav-group"><p>Source and research</p><a href="../core/tests/index.html">Testing behavior</a>
+<a href="../guide/source.html">Source atlas</a>
+<a href="../research/index.html">Idea and roadmap</a></div></nav></aside>
+  <main class="content" id="main-content" tabindex="-1">
+    <div class="article-grid"><article class="article"><header class="page-head"><h1>First lesson</h1><p>Follow two weighted inputs from storage to prediction.</p></header>
+<h2 id="follow-a-prediction">Follow a prediction</h2>
+<p>Take the inputs <code>[4, 5]</code>, the weights <code>[2, 3]</code>, and a bias of <code>1</code>. A Linear layer computes <code>4 × 2 + 5 × 3 + 1 = 24</code>.</p>
+<ol class="reading-steps">
+  <li><strong>Locate the values.</strong> An <a href="../core/src/AdaptivePackedCellContainer/index.html">Adaptive Packed Cell</a> stores the weight values in a typed region.</li>
+  <li><strong>Read the logical tensor.</strong> <a href="../core/src/Models/ModelIR/index.html">Dense ModelIR</a> identifies the tensor shape and maps its elements to physical APC ranges.</li>
+  <li><strong>Evaluate the expression.</strong> The <a href="../integrations/pytorch/index.html">Python reference adapter</a> reconstructs tensors from the stored state and evaluates the model through PyTorch.</li>
+</ol>
+<h2 id="change-a-value-or-the-structure">Change a value or the structure</h2>
+<p>Change the second weight from <code>3</code> to <code>4</code>. The output becomes <code>29</code>, while the model still has two inputs and one output. That is a parameter update.</p>
+<p>Now imagine a compatible reserve block that adds a second output row. The output shape changes and downstream readers need a matching description of it. The <a href="../core/src/Models/ModelIR/Runtime/DenseMutation/index.html#mutation-lab">mutation lab</a> shows how a prepared structural edit can become visible at a pass boundary.</p>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<details><summary>If a tensor occupies two APC ranges, where do you look to reconstruct it?</summary><p>Start with its Dense ModelIR bindings. Follow the logical offsets to the corresponding APC columns and ranges.</p></details>
+<details><summary>What must the next execution pass see when output shape changes?</summary><p>It needs the matching description and execution descriptors for the admitted revision. See the <a href="../core/index.html">system architecture</a> for the ownership boundaries.</p></details><nav class="lesson-end" aria-label="Adjacent lessons"><a href="../core/index.html"><span>Next lesson</span><strong>System architecture</strong></a></nav></article><nav class="toc" aria-label="On this page"><strong>On this page</strong><a href="#follow-a-prediction">Follow a prediction</a><a href="#change-a-value-or-the-structure">Change a value or the structure</a><a href="#check-your-understanding">Check your understanding</a></nav></div>
+    <footer class="footer"><a href="https://github.com/raf212/SuperNova/tree/develop">Reviewed develop revision <code>98195c12</code></a><a href="https://github.com/raf212/SuperNova/tree/develop">Live develop</a></footer>
+  </main>
+</div>
+<dialog id="mobile-menu" class="mobile-menu" aria-labelledby="menu-title">
+  <div class="dialog-head"><strong id="menu-title">Lessons</strong><button class="icon-button" id="menu-close" type="button" aria-label="Close navigation">×</button></div>
+</dialog>
+<dialog id="search-dialog" class="search-dialog" aria-label="Search lessons">
+  <div class="dialog-head"><input type="search" id="search-input" aria-label="Search lessons" placeholder="APC, GHGF, mutation…"><button type="button" class="icon-button" id="search-close" aria-label="Close search">×</button></div>
+  <p id="search-status" role="status"></p>
+  <ul id="search-results" class="search-results"></ul>
+</dialog>
+</body>
+</html>

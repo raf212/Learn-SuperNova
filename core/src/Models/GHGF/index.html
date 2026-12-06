@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Follow value and volatility dependencies through the current GHGF implementation.">
+  <title>GHGF model and learning | Learn SuperNova</title>
+  <link rel="icon" type="image/png" href="../../../../assets/img/icon.png">
+  <link rel="stylesheet" href="../../../../assets/css/site.css">
+  <script defer src="../../../../assets/js/search-data.js"></script>
+  <script defer src="../../../../assets/js/site.js"></script>
+</head>
+<body data-root="../../../../">
+<a class="skip" href="#main-content">Skip to content</a>
+<header class="topbar">
+  <div class="top-inner">
+    <button id="menu-toggle" class="icon-button menu-toggle" type="button" aria-label="Open navigation" aria-haspopup="dialog" aria-controls="mobile-menu" hidden><span aria-hidden="true">☰</span></button>
+    <a href="../../../../index.html" class="brand"><img src="../../../../assets/img/icon.png" width="32" height="32" alt=""><span>Learn SuperNova</span></a>
+    <div class="top-actions">
+      <button type="button" id="search-open" class="search-button" aria-haspopup="dialog" aria-controls="search-dialog" hidden>Search <kbd>Ctrl K</kbd></button>
+      <button type="button" id="theme-toggle" class="icon-button" aria-label="Change color theme" hidden><span aria-hidden="true">◐</span></button>
+      <a class="github" href="https://github.com/raf212/SuperNova/tree/develop">GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="shell">
+  <aside class="sidebar" id="sidebar"><nav id="lesson-nav" aria-label="Learning navigation"><div class="nav-group"><p>Getting started</p><a href="../../../../index.html">Install</a>
+<a href="../../../../guide/start.html">First lesson</a>
+<a href="../../../../integrations/pytorch/index.html">Use with PyTorch</a></div>
+<div class="nav-group"><p>C++ core</p><a href="../../../../core/index.html">System architecture</a>
+<a href="../../../../core/src/AdaptivePackedCellContainer/index.html">Adaptive Packed Cells</a>
+<a href="../../../../core/src/NeuromorphicTimeSpace/index.html">Fabric and DAG storage</a>
+<a href="../../../../core/src/Models/ModelIR/index.html">ModelIR and tensor bindings</a>
+<a href="../../../../core/src/Models/ModelIR/Runtime/DenseMutation/index.html">Dense structural mutation</a>
+<a href="../../../../core/src/SuperNovaComputeManager/index.html">Numerical execution</a>
+<a href="../../../../core/src/Models/Dense/index.html">Dense training concepts</a>
+<a href="../../../../core/src/Models/GHGF/index.html" aria-current="page">GHGF model and learning</a></div>
+<div class="nav-group"><p>Source and research</p><a href="../../../../core/tests/index.html">Testing behavior</a>
+<a href="../../../../guide/source.html">Source atlas</a>
+<a href="../../../../research/index.html">Idea and roadmap</a></div></nav></aside>
+  <main class="content" id="main-content" tabindex="-1">
+    <div class="article-grid"><article class="article"><header class="page-head"><h1>GHGF model and learning</h1><p>Follow value and volatility dependencies through the current GHGF implementation.</p></header>
+<h2 id="what-ghgf-models">What GHGF models</h2>
+
+<p>A hierarchical Gaussian filtering model tracks uncertain latent states and changing observations. Value parents influence expected values; volatility parents influence uncertainty. Precision expresses inverse variance under the corresponding probabilistic interpretation. The current SuperNova observation node uses a Bernoulli-style sigmoid prediction, so arbitrary real-valued Dense activations cannot automatically be treated as its observations.</p>
+
+<figure class="diagram"><div class="diagram-scroll" tabindex="0" role="region" aria-label="Scrollable diagram"><svg viewBox="0 0 460 290" role="img" aria-label="GHGF value and volatility relationships" xmlns="http://www.w3.org/2000/svg">
+<title>GHGF value and volatility relationships</title>
+<defs>
+<marker id="arrow-ghgfvalueandvolatilityrelationships" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+<path d="M0 0 L7 3.5 L0 7Z" fill="currentColor"/>
+</marker>
+</defs>
+<path class="edge-accent" d="M117 65 V88 H180 V113" marker-end="url(#arrow-ghgfvalueandvolatilityrelationships)"/>
+<text class="edge-label" x="145" y="82" text-anchor="middle">H</text>
+<path class="edge" d="M343 65 V88 H280 V113" marker-end="url(#arrow-ghgfvalueandvolatilityrelationships)"/>
+<text class="edge-label" x="315" y="82" text-anchor="middle">V</text>
+<path class="edge-accent" d="M210 171 V223" marker-end="url(#arrow-ghgfvalueandvolatilityrelationships)"/>
+<text class="edge-label" x="176" y="200" text-anchor="middle">predict</text>
+<path class="edge" d="M260 226 V174" marker-end="url(#arrow-ghgfvalueandvolatilityrelationships)"/>
+<text class="edge-label" x="290" y="200" text-anchor="middle">error</text>
+<rect class="node-accent" x="16" y="10" width="201" height="55" rx="8"/>
+<text class="label" x="116.5" y="33.5" text-anchor="middle">Value parent</text>
+<text class="sub" x="116.5" y="50.5" text-anchor="middle">H relationship</text>
+<rect class="node" x="243" y="10" width="201" height="55" rx="8"/>
+<text class="label" x="343.5" y="33.5" text-anchor="middle">Volatility parent</text>
+<text class="sub" x="343.5" y="50.5" text-anchor="middle">V relationship</text>
+<rect class="node-accent" x="116" y="116" width="228" height="55" rx="8"/>
+<text class="label" x="230.0" y="139.5" text-anchor="middle">Latent value node</text>
+<text class="sub" x="230.0" y="156.5" text-anchor="middle">mean · precision</text>
+<rect class="node" x="116" y="226" width="228" height="50" rx="8"/>
+<text class="label" x="230.0" y="247.0" text-anchor="middle">Observation node</text>
+<text class="sub" x="230.0" y="264.0" text-anchor="middle">Bernoulli prediction</text>
+</svg></div><figcaption>Illustrative GHGF generative graph: H predicts value, V modulates uncertainty. Belief correction uses prediction errors.</figcaption></figure>
+
+<h2 id="current-implementation">Current implementation</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
+<table>
+<thead>
+<tr><th scope="col">Component</th><th scope="col">Role</th></tr>
+</thead>
+
+<tbody>
+<tr><td>GHGFLayer.hpp</td><td>Node roles, H/V connections, state/error/message and parameter storage profile.</td></tr>
+
+<tr><td>GHGFModel.cpp</td><td>Fabric initialization, cell construction and parameter/region access.</td></tr>
+
+<tr><td>GHGFNode.cpp</td><td>Node prediction, belief update and propagation of local signals.</td></tr>
+
+<tr><td>GHGFModelOfAPC.cpp</td><td>Construction, sequencing, inference, parameter fitting and batch learning.</td></tr>
+
+<tr><td>GHGFStructralLearningModel.cpp</td><td>Concurrent structure snapshots and requested parent-edge mutation.</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="one-inference-and-learning-sequence">One inference and learning sequence</h2>
+<div class="flow"><div class="step">Top-down prediction</div><span class="arrow" aria-hidden="true">→</span><div class="step">Insert observations</div><span class="arrow" aria-hidden="true">→</span><div class="step">Bottom-up errors and belief correction</div><span class="arrow" aria-hidden="true">→</span><div class="step">Optional parameter update</div></div>
+<p>The current implementation traverses its graph in ordered passes. Its inference updates means and precisions; parameter learning adjusts quantities such as drift, auto-connections and H/V coupling weights. Structural transactions can add/remove/replace supported parent relations. Applying a mutation is different from discovering which mutation improves the objective.</p>
+
+<h2 id="why-separation-is-necessary">Why separation is necessary</h2>
+
+<p>GHGFModelConstructor inherits GHGFStructralLearningModel, which inherits GHGFModel. Model construction, inference and training are therefore coupled in the same behavioral hierarchy. First freeze deterministic numerical reference traces. Then extract inference and parameter learning into independent components that operate on a narrow GHGF state interface.</p>
+
+<aside class="callout warning"><strong>Do not remove safety constraints blindly</strong>
+<p>The current scalar GHGF learner constrains simultaneous H/V coupling learning and active structural mutation. Before relaxing such restrictions, ensure a changed parent ordinal cannot redirect a numerical update to a different coupling.</p>
+</aside>
+
+<h2 id="trace-a-belief-update">Trace a belief update</h2>
+<p>Pick one observation in a deterministic trace. Record its incoming value and volatility relationships, then follow how its mean and precision change. For a comparison with PyHGF, match the observation model, parameterization, and update equations first. See the <a href="../../../../research/index.html#proposed-work">research roadmap</a> for the proposed separation.</p><section class="source-box"><h2 id="read-source">Read the source</h2><ul class="source-list">
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/headers/Models/GHGF/GHGFLayer.hpp"><strong>GHGF types</strong><code>core/headers/Models/GHGF/GHGFLayer.hpp</code></a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/src/Models/GHGF/GHGFModel.cpp"><strong>Inference and parameter learning</strong><code>core/src/Models/GHGF/GHGFModel.cpp</code></a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/src/Models/GHGF/GHGFStructralLearningModel.cpp"><strong>Structural operations</strong><code>core/src/Models/GHGF/GHGFStructralLearningModel.cpp</code></a></li>
+</ul></section><nav class="lesson-end" aria-label="Adjacent lessons"><a href="../../../../core/src/Models/Dense/index.html"><span>Previous lesson</span><strong>Dense training concepts</strong></a><a href="../../../../core/tests/index.html"><span>Next lesson</span><strong>Testing behavior</strong></a></nav></article><nav class="toc" aria-label="On this page"><strong>On this page</strong><a href="#what-ghgf-models">What GHGF models</a><a href="#current-implementation">Current implementation</a><a href="#one-inference-and-learning-sequence">One inference and learning sequence</a><a href="#why-separation-is-necessary">Why separation is necessary</a><a href="#trace-a-belief-update">Trace a belief update</a><a href="#read-source">Read the source</a></nav></div>
+    <footer class="footer"><a href="https://github.com/raf212/SuperNova/tree/develop">Reviewed develop revision <code>98195c12</code></a><a href="https://github.com/raf212/SuperNova/tree/develop">Live develop</a></footer>
+  </main>
+</div>
+<dialog id="mobile-menu" class="mobile-menu" aria-labelledby="menu-title">
+  <div class="dialog-head"><strong id="menu-title">Lessons</strong><button class="icon-button" id="menu-close" type="button" aria-label="Close navigation">×</button></div>
+</dialog>
+<dialog id="search-dialog" class="search-dialog" aria-label="Search lessons">
+  <div class="dialog-head"><input type="search" id="search-input" aria-label="Search lessons" placeholder="APC, GHGF, mutation…"><button type="button" class="icon-button" id="search-close" aria-label="Close search">×</button></div>
+  <p id="search-status" role="status"></p>
+  <ul id="search-results" class="search-results"></ul>
+</dialog>
+</body>
+</html>

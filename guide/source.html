@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Browse the files and directories tracked on develop.">
+  <title>Source atlas | Learn SuperNova</title>
+  <link rel="icon" type="image/png" href="../assets/img/icon.png">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script defer src="../assets/js/search-data.js"></script>
+  <script defer src="../assets/js/site.js"></script>
+</head>
+<body data-root="../">
+<a class="skip" href="#main-content">Skip to content</a>
+<header class="topbar">
+  <div class="top-inner">
+    <button id="menu-toggle" class="icon-button menu-toggle" type="button" aria-label="Open navigation" aria-haspopup="dialog" aria-controls="mobile-menu" hidden><span aria-hidden="true">☰</span></button>
+    <a href="../index.html" class="brand"><img src="../assets/img/icon.png" width="32" height="32" alt=""><span>Learn SuperNova</span></a>
+    <div class="top-actions">
+      <button type="button" id="search-open" class="search-button" aria-haspopup="dialog" aria-controls="search-dialog" hidden>Search <kbd>Ctrl K</kbd></button>
+      <button type="button" id="theme-toggle" class="icon-button" aria-label="Change color theme" hidden><span aria-hidden="true">◐</span></button>
+      <a class="github" href="https://github.com/raf212/SuperNova/tree/develop">GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="shell">
+  <aside class="sidebar" id="sidebar"><nav id="lesson-nav" aria-label="Learning navigation"><div class="nav-group"><p>Getting started</p><a href="../index.html">Install</a>
+<a href="../guide/start.html">First lesson</a>
+<a href="../integrations/pytorch/index.html">Use with PyTorch</a></div>
+<div class="nav-group"><p>C++ core</p><a href="../core/index.html">System architecture</a>
+<a href="../core/src/AdaptivePackedCellContainer/index.html">Adaptive Packed Cells</a>
+<a href="../core/src/NeuromorphicTimeSpace/index.html">Fabric and DAG storage</a>
+<a href="../core/src/Models/ModelIR/index.html">ModelIR and tensor bindings</a>
+<a href="../core/src/Models/ModelIR/Runtime/DenseMutation/index.html">Dense structural mutation</a>
+<a href="../core/src/SuperNovaComputeManager/index.html">Numerical execution</a>
+<a href="../core/src/Models/Dense/index.html">Dense training concepts</a>
+<a href="../core/src/Models/GHGF/index.html">GHGF model and learning</a></div>
+<div class="nav-group"><p>Source and research</p><a href="../core/tests/index.html">Testing behavior</a>
+<a href="../guide/source.html" aria-current="page">Source atlas</a>
+<a href="../research/index.html">Idea and roadmap</a></div></nav></aside>
+  <main class="content" id="main-content" tabindex="-1">
+    <div class="article-grid"><article class="article"><header class="page-head"><h1>Source atlas</h1><p>Browse the files and directories tracked on develop.</p></header>
+<p>Filter by a directory, filename, or symbol in a filename. Directory links open the live branch. File links open the revision used for this guide.</p>
+<label for="atlas-filter"><strong>Filter source paths</strong></label>
+<input id="atlas-filter" class="filter-input" type="search" placeholder="Try DenseMutation or Tensor.cpp" hidden>
+<p id="atlas-count" class="muted" aria-live="polite">208 tracked paths</p>
+<details class="atlas-group"><summary>Repository root <span class="muted">(11)</span></summary>
+<ul class="atlas-list">
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/.gitattributes">.gitattributes</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/.gitignore">.gitignore</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/.gitmodules">.gitmodules</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/CITATION.cff">CITATION.cff</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/CONTRIBUTING.md">CONTRIBUTING.md</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/IntelliSenseCompDB.py">IntelliSenseCompDB.py</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/LICENSE.txt">LICENSE.txt</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/NOTICE">NOTICE</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/install-supernova.py">install-supernova.py</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/readme.md">readme.md</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/reminders.md">reminders.md</a></li>
+</ul></details>
+<details class="atlas-group"><summary>.vscode <span class="muted">(4)</span></summary>
+<a class="live-directory" href="https://github.com/raf212/SuperNova/tree/develop/.vscode">Open directory on develop</a>
+<ul class="atlas-list">
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/.vscode/.gitignore">.vscode/.gitignore</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/.vscode/c_cpp_properties.json">.vscode/c_cpp_properties.json</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/.vscode/readme.md">.vscode/readme.md</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/.vscode/settings.json">.vscode/settings.json</a></li>
+</ul></details>
+<details class="atlas-group"><summary>core <span class="muted">(3)</span></summary>
+<a class="live-directory" href="https://github.com/raf212/SuperNova/tree/develop/core">Open directory on develop</a>
+<ul class="atlas-list">
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/CMakeLists.txt">core/CMakeLists.txt</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/main.cpp">core/main.cpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/readme.md">core/readme.md</a></li>
+</ul></details>
+<details class="atlas-group"><summary>core/bindings <span class="muted">(11)</span></summary>
+<a class="live-directory" href="https://github.com/raf212/SuperNova/tree/develop/core/bindings">Open directory on develop</a>
+<ul class="atlas-list">
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/bindings/CMakeLists.txt">core/bindings/CMakeLists.txt</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/bindings/headers/AdaptivePackedCellContainer/APCHandle.hpp">core/bindings/headers/AdaptivePackedCellContainer/APCHandle.hpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/bindings/headers/Bindings.hpp">core/bindings/headers/Bindings.hpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/bindings/readme.md">core/bindings/readme.md</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/bindings/src/AdaptivePackedCellContainer/APC.cpp">core/bindings/src/AdaptivePackedCellContainer/APC.cpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/bindings/src/Models/GHGF.cpp">core/bindings/src/Models/GHGF.cpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/bindings/src/Models/ModelIR.cpp">core/bindings/src/Models/ModelIR.cpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/bindings/src/Module.cpp">core/bindings/src/Module.cpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/bindings/src/NeuromorphicTimeSpace/Fabric.cpp">core/bindings/src/NeuromorphicTimeSpace/Fabric.cpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/bindings/src/SuperNovaComputeManager/Computer.cpp">core/bindings/src/SuperNovaComputeManager/Computer.cpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/bindings/templates/AdaptivePackedCellContainer/RegionCopies.tpp">core/bindings/templates/AdaptivePackedCellContainer/RegionCopies.tpp</a></li>
+</ul></details>
+<details class="atlas-group"><summary>core/cmake <span class="muted">(6)</span></summary>
+<a class="live-directory" href="https://github.com/raf212/SuperNova/tree/develop/core/cmake">Open directory on develop</a>
+<ul class="atlas-list">
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/cmake/Cli.cmake">core/cmake/Cli.cmake</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/cmake/CompilePolicy.cmake">core/cmake/CompilePolicy.cmake</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/cmake/Dependencies.cmake">core/cmake/Dependencies.cmake</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/cmake/ProjectOptions.cmake">core/cmake/ProjectOptions.cmake</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/cmake/Summary.cmake">core/cmake/Summary.cmake</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/cmake/Toolchain.cmake">core/cmake/Toolchain.cmake</a></li>
+</ul></details>
+<details class="atlas-group"><summary>core/headers <span class="muted">(53)</span></summary>
+<a class="live-directory" href="https://github.com/raf212/SuperNova/tree/develop/core/headers">Open directory on develop</a>
+<ul class="atlas-list">
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/headers/AdaptivePackedCellContainer/APCOrchestrators/APCDataStructure.hpp">core/headers/AdaptivePackedCellContainer/APCOrchestrators/APCDataStructure.hpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/headers/AdaptivePackedCellContainer/APCOrchestrators/ExecutionGate.hpp">core/headers/AdaptivePackedCellContainer/APCOrchestrators/ExecutionGate.hpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/headers/AdaptivePackedCellContainer/APCOrchestrators/SNTOComputerBridgeAndView.hpp">core/headers/AdaptivePackedCellContainer/APCOrchestrators/SNTOComputerBridgeAndView.hpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/headers/AdaptivePackedCellContainer/APCOrchestrators/SchemaOrchestratorForRegion.hpp">core/headers/AdaptivePackedCellContainer/APCOrchestrators/SchemaOrchestratorForRegion.hpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/headers/AdaptivePackedCellContainer/APCOrchestrators/SharedConf.hpp">core/headers/AdaptivePackedCellContainer/APCOrchestrators/SharedConf.hpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/headers/AdaptivePackedCellContainer/AdaptivePackedCellContainer.hpp">core/headers/AdaptivePackedCellContainer/AdaptivePackedCellContainer.hpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/headers/AdaptivePackedCellContainer/FabricToAPCLinker.hpp">core/headers/AdaptivePackedCellContainer/FabricToAPCLinker.hpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/headers/Models/CMakeLists.txt">core/headers/Models/CMakeLists.txt</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/headers/Models/Dense/DenseTraining.hpp">core/headers/Models/Dense/DenseTraining.hpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/headers/Models/Dense/RecurrentTraining.hpp">core/headers/Models/Dense/RecurrentTraining.hpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/headers/Models/GHGF/GHGFLayer.hpp">core/headers/Models/GHGF/GHGFLayer.hpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/headers/Models/GHGF/GHGFModelOfAPC.hpp">core/headers/Models/GHGF/GHGFModelOfAPC.hpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/headers/Models/GHGF/GHGFNode.hpp">core/headers/Models/GHGF/GHGFNode.hpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/headers/Models/ModelAndlarnerManager.hpp">core/headers/Models/ModelAndlarnerManager.hpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/headers/Models/ModelIR/Constructor/DenseModelIR.hpp">core/headers/Models/ModelIR/Constructor/DenseModelIR.hpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/headers/Models/ModelIR/Constructor/ModelCatalog.hpp">core/headers/Models/ModelIR/Constructor/ModelCatalog.hpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/headers/Models/ModelIR/Constructor/ModelIR.hpp">core/headers/Models/ModelIR/Constructor/ModelIR.hpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/headers/Models/ModelIR/Runtime/DenseMutation.hpp">core/headers/Models/ModelIR/Runtime/DenseMutation.hpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/headers/Models/ModelIR/Runtime/ModelRuntime.hpp">core/headers/Models/ModelIR/Runtime/ModelRuntime.hpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/headers/NeuromorphicTimeSpace/APCFinilizer.hpp">core/headers/NeuromorphicTimeSpace/APCFinilizer.hpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/headers/NeuromorphicTimeSpace/FabricOrchestrators/CoreOfFabricCoordinator.hpp">core/headers/NeuromorphicTimeSpace/FabricOrchestrators/CoreOfFabricCoordinator.hpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/headers/NeuromorphicTimeSpace/FabricOrchestrators/EdgeTableConf.hpp">core/headers/NeuromorphicTimeSpace/FabricOrchestrators/EdgeTableConf.hpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/headers/NeuromorphicTimeSpace/FabricOrchestrators/HandleAndRetirement.hpp">core/headers/NeuromorphicTimeSpace/FabricOrchestrators/HandleAndRetirement.hpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/headers/NeuromorphicTimeSpace/FabricTableConstructors/CompleteFabric.hpp">core/headers/NeuromorphicTimeSpace/FabricTableConstructors/CompleteFabric.hpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/headers/NeuromorphicTimeSpace/FabricTableConstructors/FabricConstructor.hpp">core/headers/NeuromorphicTimeSpace/FabricTableConstructors/FabricConstructor.hpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/headers/NeuromorphicTimeSpace/FabricTableConstructors/NeuromorphicBiDAG.hpp">core/headers/NeuromorphicTimeSpace/FabricTableConstructors/NeuromorphicBiDAG.hpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/headers/NeuromorphicTimeSpace/FabricTableConstructors/SlabToFabricConverterAndCordinator.hpp">core/headers/NeuromorphicTimeSpace/FabricTableConstructors/SlabToFabricConverterAndCordinator.hpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/headers/NeuromorphicTimeSpace/StorageManager/CheckpointFormat.hpp">core/headers/NeuromorphicTimeSpace/StorageManager/CheckpointFormat.hpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/headers/NeuromorphicTimeSpace/StorageManager/ConstructAndVerify.hpp">core/headers/NeuromorphicTimeSpace/StorageManager/ConstructAndVerify.hpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/headers/NeuromorphicTimeSpace/StorageManager/FabricAllocators.hpp">core/headers/NeuromorphicTimeSpace/StorageManager/FabricAllocators.hpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/headers/OutterIncludes.hpp">core/headers/OutterIncludes.hpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/headers/SuperNova">core/headers/SuperNova</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/headers/SuperNova.hpp">core/headers/SuperNova.hpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/headers/SuperNovaComputeManager/Components/CkpRegion.hpp">core/headers/SuperNovaComputeManager/Components/CkpRegion.hpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/headers/SuperNovaComputeManager/Components/SessionC.hpp">core/headers/SuperNovaComputeManager/Components/SessionC.hpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/headers/SuperNovaComputeManager/Computer.hpp">core/headers/SuperNovaComputeManager/Computer.hpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/headers/SuperNovaComputeManager/JITs/Arithmetis.hpp">core/headers/SuperNovaComputeManager/JITs/Arithmetis.hpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/headers/SuperNovaComputeManager/JITs/Gemms.hpp">core/headers/SuperNovaComputeManager/JITs/Gemms.hpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/headers/SuperNovaComputeManager/JITs/JITs.hpp">core/headers/SuperNovaComputeManager/JITs/JITs.hpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/headers/SuperNovaComputeManager/JITs/ParameterUpdateKernels.hpp">core/headers/SuperNovaComputeManager/JITs/ParameterUpdateKernels.hpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/headers/SuperNovaComputeManager/Runtime/ComputerRuntime.hpp">core/headers/SuperNovaComputeManager/Runtime/ComputerRuntime.hpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/headers/SuperNovaComputeManager/Runtime/CpRuntimeManager.hpp">core/headers/SuperNovaComputeManager/Runtime/CpRuntimeManager.hpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/headers/SuperNovaComputeManager/Runtime/Definition/CheckpointAccessDefinition.hpp">core/headers/SuperNovaComputeManager/Runtime/Definition/CheckpointAccessDefinition.hpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/headers/SuperNovaComputeManager/Runtime/Definition/Definition.hpp">core/headers/SuperNovaComputeManager/Runtime/Definition/Definition.hpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/headers/SuperNovaComputeManager/Runtime/Definition/MemoryDefinition.hpp">core/headers/SuperNovaComputeManager/Runtime/Definition/MemoryDefinition.hpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/headers/SuperNovaComputeManager/Runtime/DeviceResources.hpp">core/headers/SuperNovaComputeManager/Runtime/DeviceResources.hpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/headers/SuperNovaComputeManager/Runtime/MemCkpMannager.hpp">core/headers/SuperNovaComputeManager/Runtime/MemCkpMannager.hpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/headers/SuperNovaComputeManager/Runtime/NumericalResedency.hpp">core/headers/SuperNovaComputeManager/Runtime/NumericalResedency.hpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/headers/SuperNovaComputeManager/oneMath/Dense/Tensor.hpp">core/headers/SuperNovaComputeManager/oneMath/Dense/Tensor.hpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/headers/SuperNovaComputeManager/oneMath/GHGF/GhgfMath.hpp">core/headers/SuperNovaComputeManager/oneMath/GHGF/GhgfMath.hpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/headers/SuperNovaComputeManager/oneMath/OneMathInfo.hpp">core/headers/SuperNovaComputeManager/oneMath/OneMathInfo.hpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/headers/SuperNovaComputeManager/oneMath/RNG/RandomGeneration.hpp">core/headers/SuperNovaComputeManager/oneMath/RNG/RandomGeneration.hpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/headers/SuperNovaComputeManager/oneMath/oneMath.hpp">core/headers/SuperNovaComputeManager/oneMath/oneMath.hpp</a></li>
+</ul></details>
+<details class="atlas-group"><summary>core/src <span class="muted">(41)</span></summary>
+<a class="live-directory" href="https://github.com/raf212/SuperNova/tree/develop/core/src">Open directory on develop</a>
+<ul class="atlas-list">
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/src/AdaptivePackedCellContainer/AdaptivePackedCellContainer.cpp">core/src/AdaptivePackedCellContainer/AdaptivePackedCellContainer.cpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/src/AdaptivePackedCellContainer/ExecutionGate.cpp">core/src/AdaptivePackedCellContainer/ExecutionGate.cpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/src/AdaptivePackedCellContainer/FabricToAPCLinker.cpp">core/src/AdaptivePackedCellContainer/FabricToAPCLinker.cpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/src/CoreTargets.cmake">core/src/CoreTargets.cmake</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/src/Models/Dense/DenseTraining.cmake">core/src/Models/Dense/DenseTraining.cmake</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/src/Models/GHGF/GHGFModel.cpp">core/src/Models/GHGF/GHGFModel.cpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/src/Models/GHGF/GHGFModelOfAPC.cpp">core/src/Models/GHGF/GHGFModelOfAPC.cpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/src/Models/GHGF/GHGFNode.cpp">core/src/Models/GHGF/GHGFNode.cpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/src/Models/GHGF/GHGFStructralLearningModel.cpp">core/src/Models/GHGF/GHGFStructralLearningModel.cpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/src/Models/ModelIR/Constructor/DenseModelIR.cpp">core/src/Models/ModelIR/Constructor/DenseModelIR.cpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/src/Models/ModelIR/Constructor/ModelIR.cpp">core/src/Models/ModelIR/Constructor/ModelIR.cpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/src/Models/ModelIR/Runtime/DenseMutation/Mutate.cpp">core/src/Models/ModelIR/Runtime/DenseMutation/Mutate.cpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/src/Models/ModelIR/Runtime/DenseMutation/Orchestrate.cpp">core/src/Models/ModelIR/Runtime/DenseMutation/Orchestrate.cpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/src/Models/ModelIR/Runtime/DenseMutation/State.hpp">core/src/Models/ModelIR/Runtime/DenseMutation/State.hpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/src/Models/ModelIR/Runtime/ModelRuntime.cpp">core/src/Models/ModelIR/Runtime/ModelRuntime.cpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/src/NeuromorphicTimeSpace/APCFinilizer.cpp">core/src/NeuromorphicTimeSpace/APCFinilizer.cpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/src/NeuromorphicTimeSpace/FabricTableConstructors/APCHandleAndRetirement.cpp">core/src/NeuromorphicTimeSpace/FabricTableConstructors/APCHandleAndRetirement.cpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/src/NeuromorphicTimeSpace/FabricTableConstructors/EdgeTableConstructor.cpp">core/src/NeuromorphicTimeSpace/FabricTableConstructors/EdgeTableConstructor.cpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/src/NeuromorphicTimeSpace/FabricTableConstructors/FabricConstructor.cpp">core/src/NeuromorphicTimeSpace/FabricTableConstructors/FabricConstructor.cpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/src/NeuromorphicTimeSpace/FabricTableConstructors/MatrixViewConstructor.cpp">core/src/NeuromorphicTimeSpace/FabricTableConstructors/MatrixViewConstructor.cpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/src/NeuromorphicTimeSpace/FabricTableConstructors/ModelToFabricLinker.cpp">core/src/NeuromorphicTimeSpace/FabricTableConstructors/ModelToFabricLinker.cpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/src/NeuromorphicTimeSpace/FabricTableConstructors/NeuromorphicBiDAG.cpp">core/src/NeuromorphicTimeSpace/FabricTableConstructors/NeuromorphicBiDAG.cpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/src/NeuromorphicTimeSpace/FabricTableConstructors/RecordBookConstructor.cpp">core/src/NeuromorphicTimeSpace/FabricTableConstructors/RecordBookConstructor.cpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/src/NeuromorphicTimeSpace/SlabToFabricConverterAndCordinator.cpp">core/src/NeuromorphicTimeSpace/SlabToFabricConverterAndCordinator.cpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/src/NeuromorphicTimeSpace/StorageManager/FabricAllocators.cpp">core/src/NeuromorphicTimeSpace/StorageManager/FabricAllocators.cpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/src/NeuromorphicTimeSpace/StorageManager/RelocatableSlabStorage.cpp">core/src/NeuromorphicTimeSpace/StorageManager/RelocatableSlabStorage.cpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/src/NeuromorphicTimeSpace/StorageManager/StorageManager.cpp">core/src/NeuromorphicTimeSpace/StorageManager/StorageManager.cpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/src/StaticAsserts.cpp">core/src/StaticAsserts.cpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/src/SuperNova.cpp">core/src/SuperNova.cpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/src/SuperNovaComputeManager/Components/CheckpointCompute.cpp">core/src/SuperNovaComputeManager/Components/CheckpointCompute.cpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/src/SuperNovaComputeManager/Components/SessionC.cpp">core/src/SuperNovaComputeManager/Components/SessionC.cpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/src/SuperNovaComputeManager/JITs/Arithmetis.cpp">core/src/SuperNovaComputeManager/JITs/Arithmetis.cpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/src/SuperNovaComputeManager/JITs/Gemms.cpp">core/src/SuperNovaComputeManager/JITs/Gemms.cpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/src/SuperNovaComputeManager/JITs/ParameterUpdateKernels.cpp">core/src/SuperNovaComputeManager/JITs/ParameterUpdateKernels.cpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/src/SuperNovaComputeManager/Runtime/ComputerDefinitions.cpp">core/src/SuperNovaComputeManager/Runtime/ComputerDefinitions.cpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/src/SuperNovaComputeManager/Runtime/ComputerRuntime.cpp">core/src/SuperNovaComputeManager/Runtime/ComputerRuntime.cpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/src/SuperNovaComputeManager/Runtime/MemCkpMannager.cpp">core/src/SuperNovaComputeManager/Runtime/MemCkpMannager.cpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/src/SuperNovaComputeManager/Runtime/NumericalResedency.cpp">core/src/SuperNovaComputeManager/Runtime/NumericalResedency.cpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/src/SuperNovaComputeManager/oneMath/Dense/State.hpp">core/src/SuperNovaComputeManager/oneMath/Dense/State.hpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/src/SuperNovaComputeManager/oneMath/Dense/Tensor.cpp">core/src/SuperNovaComputeManager/oneMath/Dense/Tensor.cpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/src/SuperNovaComputeManager/oneMath/GHGF/GhgfMath.cpp">core/src/SuperNovaComputeManager/oneMath/GHGF/GhgfMath.cpp</a></li>
+</ul></details>
+<details class="atlas-group"><summary>core/templates <span class="muted">(11)</span></summary>
+<a class="live-directory" href="https://github.com/raf212/SuperNova/tree/develop/core/templates">Open directory on develop</a>
+<ul class="atlas-list">
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/templates/AdaptivePackedCellContainer/AdaptivePackedCellContainer.tpp">core/templates/AdaptivePackedCellContainer/AdaptivePackedCellContainer.tpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/templates/NeuromorphicTimeSpace/FabricTableConstructors/FabricConstructor.tpp">core/templates/NeuromorphicTimeSpace/FabricTableConstructors/FabricConstructor.tpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/templates/NeuromorphicTimeSpace/VagueTemoraryPremativeFabric.tpp">core/templates/NeuromorphicTimeSpace/VagueTemoraryPremativeFabric.tpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/templates/SuperNovaComputeManager/Components/Arithmetics/ElementWiseArithmetic.tpp">core/templates/SuperNovaComputeManager/Components/Arithmetics/ElementWiseArithmetic.tpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/templates/SuperNovaComputeManager/Components/Arithmetics/LinearAlgebra.tpp">core/templates/SuperNovaComputeManager/Components/Arithmetics/LinearAlgebra.tpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/templates/SuperNovaComputeManager/Components/Arithmetics/ReductionArithmetic.tpp">core/templates/SuperNovaComputeManager/Components/Arithmetics/ReductionArithmetic.tpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/templates/SuperNovaComputeManager/Components/RegionCompute.tpp">core/templates/SuperNovaComputeManager/Components/RegionCompute.tpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/templates/SuperNovaComputeManager/Components/SessionC.tpp">core/templates/SuperNovaComputeManager/Components/SessionC.tpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/templates/SuperNovaComputeManager/Runtime/CpRuntimeManager.tpp">core/templates/SuperNovaComputeManager/Runtime/CpRuntimeManager.tpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/templates/SuperNovaComputeManager/Runtime/DeviceResources.tpp">core/templates/SuperNovaComputeManager/Runtime/DeviceResources.tpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/templates/SuperNovaComputeManager/Runtime/NumericalResedency.tpp">core/templates/SuperNovaComputeManager/Runtime/NumericalResedency.tpp</a></li>
+</ul></details>
+<details class="atlas-group"><summary>core/tests <span class="muted">(7)</span></summary>
+<a class="live-directory" href="https://github.com/raf212/SuperNova/tree/develop/core/tests">Open directory on develop</a>
+<ul class="atlas-list">
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/tests/AdaptivePackedCellContainer/FabricExecutionTests.cpp">core/tests/AdaptivePackedCellContainer/FabricExecutionTests.cpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/tests/BoostTestHeaders.cmake">core/tests/BoostTestHeaders.cmake</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/tests/CMakeLists.txt">core/tests/CMakeLists.txt</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/tests/Models/ModelIR/DenseModelIRTests.cpp">core/tests/Models/ModelIR/DenseModelIRTests.cpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/tests/Models/ModelIR/DensePassTests.cpp">core/tests/Models/ModelIR/DensePassTests.cpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/tests/TestMain.cpp">core/tests/TestMain.cpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/tests/readme.md">core/tests/readme.md</a></li>
+</ul></details>
+<details class="atlas-group"><summary>docs-source <span class="muted">(17)</span></summary>
+<a class="live-directory" href="https://github.com/raf212/SuperNova/tree/develop/docs-source">Open directory on develop</a>
+<ul class="atlas-list">
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/docs-source/MenualBuild.md">docs-source/MenualBuild.md</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/docs-source/SuperNova.png">docs-source/SuperNova.png</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/docs-source/docs.md">docs-source/docs.md</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/docs-source/verified-os/ubuntu-22.04-wsl-x86_64/Ubuntu22.04.md">docs-source/verified-os/ubuntu-22.04-wsl-x86_64/Ubuntu22.04.md</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/docs-source/verified-os/ubuntu-22.04-wsl-x86_64/apt-manual.txt">docs-source/verified-os/ubuntu-22.04-wsl-x86_64/apt-manual.txt</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/docs-source/verified-os/ubuntu-22.04-wsl-x86_64/apt-packages.tsv">docs-source/verified-os/ubuntu-22.04-wsl-x86_64/apt-packages.tsv</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/docs-source/verified-os/ubuntu-22.04-wsl-x86_64/apt-sources.txt">docs-source/verified-os/ubuntu-22.04-wsl-x86_64/apt-sources.txt</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/docs-source/verified-os/ubuntu-22.04-wsl-x86_64/conda-explicit.txt">docs-source/verified-os/ubuntu-22.04-wsl-x86_64/conda-explicit.txt</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/docs-source/verified-os/ubuntu-22.04-wsl-x86_64/cuda.txt">docs-source/verified-os/ubuntu-22.04-wsl-x86_64/cuda.txt</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/docs-source/verified-os/ubuntu-22.04-wsl-x86_64/dependency-manifest.json">docs-source/verified-os/ubuntu-22.04-wsl-x86_64/dependency-manifest.json</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/docs-source/verified-os/ubuntu-22.04-wsl-x86_64/environment.yml">docs-source/verified-os/ubuntu-22.04-wsl-x86_64/environment.yml</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/docs-source/verified-os/ubuntu-22.04-wsl-x86_64/git-revisions.txt">docs-source/verified-os/ubuntu-22.04-wsl-x86_64/git-revisions.txt</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/docs-source/verified-os/ubuntu-22.04-wsl-x86_64/python-packages.txt">docs-source/verified-os/ubuntu-22.04-wsl-x86_64/python-packages.txt</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/docs-source/verified-os/ubuntu-22.04-wsl-x86_64/supernova-packages.tsv">docs-source/verified-os/ubuntu-22.04-wsl-x86_64/supernova-packages.tsv</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/docs-source/verified-os/ubuntu-22.04-wsl-x86_64/system.txt">docs-source/verified-os/ubuntu-22.04-wsl-x86_64/system.txt</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/docs-source/verified-os/ubuntu-22.04-wsl-x86_64/toolchain.txt">docs-source/verified-os/ubuntu-22.04-wsl-x86_64/toolchain.txt</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/docs-source/verified-os/windows-11/Windows-11.md">docs-source/verified-os/windows-11/Windows-11.md</a></li>
+</ul></details>
+<details class="atlas-group"><summary>external <span class="muted">(6)</span></summary>
+<a class="live-directory" href="https://github.com/raf212/SuperNova/tree/develop/external">Open directory on develop</a>
+<ul class="atlas-list">
+<li><a href="https://github.com/raf212/AdaptiveCpp/tree/5bb4b6b54aeb91744d797c0262d13997e283b9e6">external/AdaptiveCpp</a> <span class="muted">Submodule revision</span></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/external/AdaptiveCpp.md">external/AdaptiveCpp.md</a></li>
+<li><a href="https://github.com/raf212/UseCase/tree/2eaf3bbe72e238a8e40c6dce7b95465dfc924337">external/UseCase</a> <span class="muted">Submodule revision</span></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/external/boost/.gitignore">external/boost/.gitignore</a></li>
+<li><a href="https://github.com/raf212/oneMath/tree/aab553163c0296187fab226309872d262fae0163">external/oneMath</a> <span class="muted">Submodule revision</span></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/external/onemath.md">external/onemath.md</a></li>
+</ul></details>
+<details class="atlas-group"><summary>install-files <span class="muted">(25)</span></summary>
+<a class="live-directory" href="https://github.com/raf212/SuperNova/tree/develop/install-files">Open directory on develop</a>
+<ul class="atlas-list">
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/install-files/BuildTest/CMakeLists.txt">install-files/BuildTest/CMakeLists.txt</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/install-files/BuildTest/CheckAtomics.cmake">install-files/BuildTest/CheckAtomics.cmake</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/install-files/BuildTest/atomics.cpp">install-files/BuildTest/atomics.cpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/install-files/BuildTest/device.cpp">install-files/BuildTest/device.cpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/install-files/BuildTest/gemm.cpp">install-files/BuildTest/gemm.cpp</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/install-files/BuildTest/readme.md">install-files/BuildTest/readme.md</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/install-files/IntelliSenseCompDB.py">install-files/IntelliSenseCompDB.py</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/install-files/adaptivecpp-launcher.cmake">install-files/adaptivecpp-launcher.cmake</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/install-files/dependencies.md">install-files/dependencies.md</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/install-files/onemath-package.cmake">install-files/onemath-package.cmake</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/install-files/readme.md">install-files/readme.md</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/install-files/require-packages.cmake">install-files/require-packages.cmake</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/install-files/supernova_install/__init__.py">install-files/supernova_install/__init__.py</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/install-files/supernova_install/adaptivecpp.py">install-files/supernova_install/adaptivecpp.py</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/install-files/supernova_install/bindings.py">install-files/supernova_install/bindings.py</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/install-files/supernova_install/cli.py">install-files/supernova_install/cli.py</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/install-files/supernova_install/common.py">install-files/supernova_install/common.py</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/install-files/supernova_install/cuda_runtime.py">install-files/supernova_install/cuda_runtime.py</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/install-files/supernova_install/dependencies.py">install-files/supernova_install/dependencies.py</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/install-files/supernova_install/onemath.py">install-files/supernova_install/onemath.py</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/install-files/supernova_install/project.py">install-files/supernova_install/project.py</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/install-files/supernova_install/toolchain.py">install-files/supernova_install/toolchain.py</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/install-files/supernova_install/windows_llvm.py">install-files/supernova_install/windows_llvm.py</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/install-files/supernova_install/windows_runtime.py">install-files/supernova_install/windows_runtime.py</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/install-files/windows-llvmPasses.cmake">install-files/windows-llvmPasses.cmake</a></li>
+</ul></details>
+<details class="atlas-group"><summary>integrations <span class="muted">(13)</span></summary>
+<a class="live-directory" href="https://github.com/raf212/SuperNova/tree/develop/integrations">Open directory on develop</a>
+<ul class="atlas-list">
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/integrations/InstallSuperNovaBindings.py">integrations/InstallSuperNovaBindings.py</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/integrations/LICENSE.txt">integrations/LICENSE.txt</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/integrations/pyproject.toml">integrations/pyproject.toml</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/integrations/pytorch/__init__.py">integrations/pytorch/__init__.py</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/integrations/pytorch/capture.py">integrations/pytorch/capture.py</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/integrations/pytorch/parameters.py">integrations/pytorch/parameters.py</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/integrations/pytorch/py.typed">integrations/pytorch/py.typed</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/integrations/pytorch/reference.py">integrations/pytorch/reference.py</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/integrations/readme.md">integrations/readme.md</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/integrations/typings/SuperNovaBind/__init__.pyi">integrations/typings/SuperNovaBind/__init__.pyi</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/integrations/typings/SuperNovaBind/apc.pyi">integrations/typings/SuperNovaBind/apc.pyi</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/integrations/typings/SuperNovaBind/fabric.pyi">integrations/typings/SuperNovaBind/fabric.pyi</a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/integrations/typings/SuperNovaBind/models.pyi">integrations/typings/SuperNovaBind/models.pyi</a></li>
+</ul></details></article></div>
+    <footer class="footer"><a href="https://github.com/raf212/SuperNova/tree/develop">Reviewed develop revision <code>98195c12</code></a><a href="https://github.com/raf212/SuperNova/tree/develop">Live develop</a></footer>
+  </main>
+</div>
+<dialog id="mobile-menu" class="mobile-menu" aria-labelledby="menu-title">
+  <div class="dialog-head"><strong id="menu-title">Lessons</strong><button class="icon-button" id="menu-close" type="button" aria-label="Close navigation">×</button></div>
+</dialog>
+<dialog id="search-dialog" class="search-dialog" aria-label="Search lessons">
+  <div class="dialog-head"><input type="search" id="search-input" aria-label="Search lessons" placeholder="APC, GHGF, mutation…"><button type="button" class="icon-button" id="search-close" aria-label="Close search">×</button></div>
+  <p id="search-status" role="status"></p>
+  <ul id="search-results" class="search-results"></ul>
+</dialog>
+</body>
+</html>

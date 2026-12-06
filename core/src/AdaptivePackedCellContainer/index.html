@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Read region schemas and trace the lifetime of a cell handle.">
+  <title>Adaptive Packed Cells | Learn SuperNova</title>
+  <link rel="icon" type="image/png" href="../../../assets/img/icon.png">
+  <link rel="stylesheet" href="../../../assets/css/site.css">
+  <script defer src="../../../assets/js/search-data.js"></script>
+  <script defer src="../../../assets/js/site.js"></script>
+</head>
+<body data-root="../../../">
+<a class="skip" href="#main-content">Skip to content</a>
+<header class="topbar">
+  <div class="top-inner">
+    <button id="menu-toggle" class="icon-button menu-toggle" type="button" aria-label="Open navigation" aria-haspopup="dialog" aria-controls="mobile-menu" hidden><span aria-hidden="true">☰</span></button>
+    <a href="../../../index.html" class="brand"><img src="../../../assets/img/icon.png" width="32" height="32" alt=""><span>Learn SuperNova</span></a>
+    <div class="top-actions">
+      <button type="button" id="search-open" class="search-button" aria-haspopup="dialog" aria-controls="search-dialog" hidden>Search <kbd>Ctrl K</kbd></button>
+      <button type="button" id="theme-toggle" class="icon-button" aria-label="Change color theme" hidden><span aria-hidden="true">◐</span></button>
+      <a class="github" href="https://github.com/raf212/SuperNova/tree/develop">GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="shell">
+  <aside class="sidebar" id="sidebar"><nav id="lesson-nav" aria-label="Learning navigation"><div class="nav-group"><p>Getting started</p><a href="../../../index.html">Install</a>
+<a href="../../../guide/start.html">First lesson</a>
+<a href="../../../integrations/pytorch/index.html">Use with PyTorch</a></div>
+<div class="nav-group"><p>C++ core</p><a href="../../../core/index.html">System architecture</a>
+<a href="../../../core/src/AdaptivePackedCellContainer/index.html" aria-current="page">Adaptive Packed Cells</a>
+<a href="../../../core/src/NeuromorphicTimeSpace/index.html">Fabric and DAG storage</a>
+<a href="../../../core/src/Models/ModelIR/index.html">ModelIR and tensor bindings</a>
+<a href="../../../core/src/Models/ModelIR/Runtime/DenseMutation/index.html">Dense structural mutation</a>
+<a href="../../../core/src/SuperNovaComputeManager/index.html">Numerical execution</a>
+<a href="../../../core/src/Models/Dense/index.html">Dense training concepts</a>
+<a href="../../../core/src/Models/GHGF/index.html">GHGF model and learning</a></div>
+<div class="nav-group"><p>Source and research</p><a href="../../../core/tests/index.html">Testing behavior</a>
+<a href="../../../guide/source.html">Source atlas</a>
+<a href="../../../research/index.html">Idea and roadmap</a></div></nav></aside>
+  <main class="content" id="main-content" tabindex="-1">
+    <div class="article-grid"><article class="article"><header class="page-head"><h1>Adaptive Packed Cells</h1><p>Read region schemas and trace the lifetime of a cell handle.</p></header>
+<h2 id="what-is-an-apc">What is an APC?</h2>
+
+<p>An Adaptive Packed Cell (APC) is a schema-typed numerical storage object with a lifecycle-qualified identity. A model defines how its logical values map to APCs. The APC infrastructure provides typed access to the underlying regions.</p>
+
+<figure class="diagram"><div class="diagram-scroll" tabindex="0" role="region" aria-label="Scrollable diagram"><svg viewBox="0 0 520 226" role="img" aria-label="APC region layout" xmlns="http://www.w3.org/2000/svg">
+<title>APC region layout</title>
+<defs>
+<marker id="arrow-apcregionlayout" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+<path d="M0 0 L7 3.5 L0 7Z" fill="currentColor"/>
+</marker>
+</defs>
+<path class="edge" d="M89 69 V109" marker-end="url(#arrow-apcregionlayout)"/>
+<path class="edge" d="M260 69 V109" marker-end="url(#arrow-apcregionlayout)"/>
+<path class="edge" d="M431 69 V109" marker-end="url(#arrow-apcregionlayout)"/>
+<rect class="node-accent" x="12" y="15" width="155" height="54" rx="8"/>
+<text class="label" x="89.5" y="38.0" text-anchor="middle">Identity</text>
+<text class="sub" x="89.5" y="55.0" text-anchor="middle">slot + generation</text>
+<rect class="node" x="183" y="15" width="155" height="54" rx="8"/>
+<text class="label" x="260.5" y="38.0" text-anchor="middle">Schema</text>
+<text class="sub" x="260.5" y="55.0" text-anchor="middle">type + dimensions</text>
+<rect class="node" x="354" y="15" width="154" height="54" rx="8"/>
+<text class="label" x="431.0" y="38.0" text-anchor="middle">Execution gate</text>
+<text class="sub" x="431.0" y="55.0" text-anchor="middle">access lifetime</text>
+<rect class="node-accent" x="12" y="112" width="496" height="101" rx="8"/>
+<text class="label" x="260.0" y="158.5" text-anchor="middle">Physical storage</text>
+<text class="sub" x="260.0" y="175.5" text-anchor="middle">state · weights · messages · errors</text>
+</svg></div><figcaption>Illustrative schema layout, not a fixed byte layout. A profile selects the regions and sizes it needs.</figcaption></figure>
+
+<h2 id="region-schemas">Region schemas</h2>
+
+<p>A region has a macro-column identity, data type, dimensions and layout constraints. GHGF uses regions for beliefs, predictions, errors and weights. A Dense representation can use its APCs to hold portions of parameter tensors. Only allocate the regions appropriate to a model.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
+<table>
+<thead>
+<tr><th scope="col">Concept</th><th scope="col">Purpose</th></tr>
+</thead>
+
+<tbody>
+<tr><td>Slot</td><td>Physical APC position in the Fabric.</td></tr>
+
+<tr><td>Generation</td><td>Distinguishes successive occupants of a reused slot.</td></tr>
+
+<tr><td>MacroColumnOfAPC</td><td>Selects a region category.</td></tr>
+
+<tr><td>SchemaDefinition</td><td>Describes numerical storage geometry and type.</td></tr>
+
+<tr><td>SNTOComputerBridge</td><td>Connects an admitted region to a numerical view.</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="why-generation-matters">Why generation matters</h2>
+<div class="flow"><div class="step">Slot 7 / generation 1</div><span class="arrow" aria-hidden="true">→</span><div class="step">Retire old cell</div><span class="arrow" aria-hidden="true">→</span><div class="step">Reuse slot 7</div><span class="arrow" aria-hidden="true">→</span><div class="step">Generation changes</div><span class="arrow" aria-hidden="true">→</span><div class="step">Reject stale identity</div></div>
+<p>A slot number by itself does not establish that the same numerical cell still exists. The slot and generation must match, and numerical access must also remain within the admitted lifetime.</p>
+
+<h2 id="read-write-retire">Read, write, retire</h2>
+
+<p>A C++ handle can locate parents and children, create a region view, or request retirement. Structural and numerical operations are constrained by the execution gate and Fabric ownership. Keep borrowed views short-lived; never retain a pointer across an unknown retirement or structural boundary.</p>
+<pre class="copyable"><code>// Conceptual identity, not a standalone program.
+struct CellIdentity {
+    uint32_t slot;
+    uint32_t generation;
+};</code></pre>
+<h2 id="study-exercise">Study exercise</h2>
+
+<p>Follow <code>BuildAViewOverRegion</code> from the public APC header into its template implementation. Identify who owns the pointer, where validation happens and when a borrower must release it.</p><section class="source-box"><h2 id="read-source">Read the source</h2><ul class="source-list">
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/headers/AdaptivePackedCellContainer/AdaptivePackedCellContainer.hpp"><strong>Public APC interface</strong><code>core/headers/AdaptivePackedCellContainer/AdaptivePackedCellContainer.hpp</code></a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/templates/AdaptivePackedCellContainer/AdaptivePackedCellContainer.tpp"><strong>Region view construction</strong><code>core/templates/AdaptivePackedCellContainer/AdaptivePackedCellContainer.tpp</code></a></li>
+<li><a href="https://github.com/raf212/SuperNova/blob/develop/core/src/AdaptivePackedCellContainer/ExecutionGate.cpp"><strong>Execution admission</strong><code>core/src/AdaptivePackedCellContainer/ExecutionGate.cpp</code></a></li>
+</ul></section><nav class="lesson-end" aria-label="Adjacent lessons"><a href="../../../core/index.html"><span>Previous lesson</span><strong>System architecture</strong></a><a href="../../../core/src/NeuromorphicTimeSpace/index.html"><span>Next lesson</span><strong>Fabric and DAG storage</strong></a></nav></article><nav class="toc" aria-label="On this page"><strong>On this page</strong><a href="#what-is-an-apc">What is an APC?</a><a href="#region-schemas">Region schemas</a><a href="#why-generation-matters">Why generation matters</a><a href="#read-write-retire">Read, write, retire</a><a href="#study-exercise">Study exercise</a><a href="#read-source">Read the source</a></nav></div>
+    <footer class="footer"><a href="https://github.com/raf212/SuperNova/tree/develop">Reviewed develop revision <code>98195c12</code></a><a href="https://github.com/raf212/SuperNova/tree/develop">Live develop</a></footer>
+  </main>
+</div>
+<dialog id="mobile-menu" class="mobile-menu" aria-labelledby="menu-title">
+  <div class="dialog-head"><strong id="menu-title">Lessons</strong><button class="icon-button" id="menu-close" type="button" aria-label="Close navigation">×</button></div>
+</dialog>
+<dialog id="search-dialog" class="search-dialog" aria-label="Search lessons">
+  <div class="dialog-head"><input type="search" id="search-input" aria-label="Search lessons" placeholder="APC, GHGF, mutation…"><button type="button" class="icon-button" id="search-close" aria-label="Close search">×</button></div>
+  <p id="search-status" role="status"></p>
+  <ul id="search-results" class="search-results"></ul>
+</dialog>
+</body>
+</html>
